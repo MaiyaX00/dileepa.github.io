@@ -77,7 +77,7 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Display Heading Typography matching reference image */
+    /* Display Heading Typography */
     h1, h2, .font-display {
       font-family: 'Anton', sans-serif;
       text-transform: uppercase;
@@ -317,8 +317,8 @@
 
     .hero-subtitle {
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 72ch;
+      font-size: 1.08rem;
+      max-width: 68ch;
       margin-bottom: 34px;
       font-weight: 400;
     }
@@ -502,6 +502,22 @@
       border: 1px solid var(--border-light);
     }
 
+    .dev-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 82, 16, 0.28);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
     .gallery-count-badge {
       position: absolute;
       bottom: 10px;
@@ -629,31 +645,48 @@
       font-size: 0.92rem;
     }
 
-    /* About Me & Education Layout */
+    /* About Me Profile Card with Portrait */
     .about-bio-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       padding: 36px 40px;
       margin-bottom: 40px;
       box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: center;
     }
 
-    .about-bio-card h3 {
+    .about-photo-frame {
+      width: 220px;
+      height: 220px;
+      border: 2px solid var(--accent);
+      overflow: hidden;
+      background: #FFD633;
+      flex-shrink: 0;
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .about-bio-content h3 {
       font-size: 1.45rem;
       font-weight: 700;
       margin-bottom: 12px;
       color: var(--text-primary);
     }
 
-    .about-bio-card p {
+    .about-bio-content p {
       color: var(--text-secondary);
       font-size: 0.96rem;
-      max-width: 82ch;
-      margin-bottom: 12px;
-    }
-
-    .about-bio-card p:last-child {
-      margin-bottom: 0;
+      line-height: 1.75;
+      max-width: 78ch;
     }
 
     .edu-layout {
@@ -985,6 +1018,14 @@
       .nav-links {
         display: none;
       }
+      .about-bio-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .about-photo-frame {
+        width: 180px;
+        height: 180px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1046,11 +1087,11 @@
             </div>
 
             <h1 class="hero-title">
-              BUILT THROUGH <span class="accent">DOING.</span> DATA, APPS &amp; INTERFACES.
+              DILEEPA ARIYAWANSHA — <span class="accent">DATA, APPS</span> &amp; INTERFACES.
             </h1>
 
             <p class="hero-subtitle">
-              Hi, I'm <strong>Dileepa Ariyawansha</strong> — a BSc (Hons) in Data Science undergraduate, Windows desktop &amp; full-stack developer, and UI/UX designer under <strong>Drayple</strong>. I turn complex datasets and ideas into clean, human-centered digital products.
+              I turn complex datasets and ideas into clean, human-centered digital products.
             </p>
           </div>
 
@@ -1191,12 +1232,16 @@
           </div>
         </article>
 
-        <!-- Data Science Project: Music Stream Predictor -->
+        <!-- Data Science Project: Music Stream Predictor (Under Development) -->
         <article class="project-card reveal" data-category="ml" style="grid-column: 1 / -1;">
           <div class="project-body">
+            <div class="dev-status-tag">
+              <span class="pulse-dot" style="width:6px;height:6px;"></span>
+              <span>Under Development</span>
+            </div>
             <h3 class="project-title">Music Stream Predictor — Acoustic Hit Potential &amp; Mastering Analytics</h3>
             <p class="project-desc">
-              Machine learning pipeline and Streamlit application blending Random Forest and XGBoost with SHAP explainability to forecast commercial streaming tiers and mastering adjustments.
+              Currently in active development — a machine learning pipeline and Streamlit application blending Random Forest and XGBoost with SHAP explainability to forecast commercial streaming tiers and mastering adjustments.
             </p>
             <div class="project-footer">
               <button class="case-btn" onclick="openModal('music')">
@@ -1236,15 +1281,17 @@
         </div>
       </div>
 
-      <!-- Brief Description About Dileepa -->
+      <!-- Portrait & Description About Dileepa -->
       <div class="about-bio-card reveal">
-        <h3>Bridging Data Science, Software Engineering &amp; Visual Design</h3>
-        <p>
-          I am <strong>Dileepa Ariyawansha</strong>, a Sri Lanka-based BSc (Hons) in Data Science undergraduate, Windows desktop &amp; full-stack application developer, and UI/UX designer working under my personal brand <strong>Drayple</strong>.
-        </p>
-        <p>
-          I enjoy working across the full product lifecycle — from exploring raw datasets and building predictive machine learning models to engineering responsive desktop software and crafting clean, intuitive user interfaces.
-        </p>
+        <div class="about-photo-frame">
+          <img src="assets/linkedin (1).jpg" alt="Dileepa Ariyawansha">
+        </div>
+        <div class="about-bio-content">
+          <h3>Dileepa Ariyawansha</h3>
+          <p>
+            Data Science undergraduate with five years of graphic design experience and developing expertise in Python, SQL, Power BI and data analysis. Combines analytical thinking with visual communication, team leadership and client-focused problem-solving. Seeking a Junior Data Analyst opportunity to apply technical knowledge and communicate meaningful business insights.
+          </p>
+        </div>
       </div>
 
       <!-- Education Sub-section -->
@@ -1339,11 +1386,12 @@
           <p>Building predictive ML pipelines, statistical analysis workflows, and interpretable data applications.</p>
           <div class="skill-pills">
             <span class="skill-pill">Python</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Power BI</span>
             <span class="skill-pill">Pandas &amp; NumPy</span>
             <span class="skill-pill">XGBoost</span>
             <span class="skill-pill">Random Forest</span>
             <span class="skill-pill">SHAP</span>
-            <span class="skill-pill">Data Visualization</span>
           </div>
         </div>
 
@@ -1388,7 +1436,7 @@
         <span class="section-eyebrow">04 / CONNECT</span>
         <h2 class="cta-title">LET'S BUILD SOMETHING GREAT TOGETHER.</h2>
         <p class="cta-sub">
-          Open to Data Science collaborations, Windows desktop/web development projects, and UI/UX design opportunities.
+          Open to Data Analyst roles, Data Science collaborations, Windows desktop/web development projects, and UI/UX design opportunities.
         </p>
 
         <div class="contact-links">
@@ -1540,16 +1588,16 @@
         stack: ['Python', 'PyQt6 WebEngine', 'AI Assistant', 'SQLite']
       },
       music: {
-        tag: 'DATA SCIENCE & MACHINE LEARNING',
+        tag: 'DATA SCIENCE & MACHINE LEARNING • UNDER DEVELOPMENT',
         title: 'Music Stream Predictor — Acoustic Hit Potential & Mastering Analytics',
-        desc: 'A machine learning pipeline and interactive Streamlit application that extracts acoustic and rhythmic features from audio tracks, blends Random Forest and XGBoost predictions to forecast commercial streaming tiers, and uses SHAP explainability to provide genre-specific mastering recommendations.',
+        desc: 'Currently under active development: a machine learning pipeline and interactive Streamlit application that extracts acoustic and rhythmic features from audio tracks, blends Random Forest and XGBoost predictions to forecast commercial streaming tiers, and uses SHAP explainability to provide genre-specific mastering recommendations.',
         images: [],
         highlights: [
-          'Extracts tempo, spectral energy, loudness, and rhythmic features from audio tracks.',
+          'Status: Under active development — refining audio feature extraction, model calibration, and UI workflows.',
           'Combines Random Forest and XGBoost classifiers to predict commercial streaming tiers and hit potential.',
           'Uses SHAP explainability to deliver actionable, genre-specific mastering recommendations.'
         ],
-        stack: ['Python', 'XGBoost', 'Random Forest', 'SHAP Explainability', 'Streamlit']
+        stack: ['Python', 'XGBoost', 'Random Forest', 'SHAP Explainability', 'Streamlit', 'In Development']
       }
     };
 
